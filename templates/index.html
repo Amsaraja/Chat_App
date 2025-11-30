@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SimplyChat</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/modal.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand" style="font-weight: bold; text-align: center;font-size: 40px;">SimplyChat</div>
+      <div class="rooms">
+    <div class="room-label" style="font-weight:bold;margin-bottom:8px;text-align: center;">Realtime Chat Application</div>
+      </div>
+      
+      <div class="users-list">
+        <h3>Users</h3>
+        <ul id="user-list"></ul>
+      </div>
+      <div class="theme-toggle"><button id="theme-toggle">Light Mode</button></div>
+  
+  <div class="logout-btn"><a href="/logout" class="fab" style="display:block;text-align:center;margin-top:16px;background:#d32f2f;color:#fff;text-decoration:none;border-radius:8px;padding:8px 0;">Logout</a></div>
+    </aside>
+    <main class="chat">
+  <section class="group-chat chat-panel-static">
+        <header class="chat-header">
+          <div id="chat-room">Group Chat</div>
+          <div id="me">You</div>
+        </header>
+        <div id="messages" class="messages"></div>
+        <footer class="composer">
+          <div id="typing" class="typing-indicator hidden"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <input id="message-input" placeholder="Type a message or emoji" autocomplete="off" />
+          <input type="file" id="file-input" style="display:none" />
+          <button id="file-btn" class="fab" title="Send file/image">📎</button>
+          <button id="emoji-btn" class="fab" title="Emoji">😊</button>
+          <button id="send-btn" class="fab">➤</button>
+          <div id="emoji-picker" class="emoji-picker" style="display:none;"></div>
+        </footer>
+      </section>
+      <section class="private-chat-panel chat-panel-static">
+        <header class="private-header">
+          
+          <span id="private-title">Private Chat</span>
+          <span id="private-user"></span>
+        </header>
+        <div id="private-messages" class="messages"></div>
+        <footer class="composer-private">
+          <div id="typing" class="typing-indicator hidden"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <input id="private-message-input" placeholder="Type a private message or emoji" autocomplete="off" />
+          <input type="file" id="private-file-input" style="display:none" />
+          <button id="private-file-btn" class="fab" title="Send file/image">📎</button>
+          <button id="private-emoji-btn" class="fab" title="Emoji">😊</button>
+          <button id="private-send-btn" class="fab">➤</button>
+          <div id="private-emoji-picker" class="emoji-picker" style="display:none;"></div>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <script>
+    window.username = "{{ session['username'] }}";
+  </script>
+  <script type="module" src="/static/js/client.js"></script>
+</body>
+</html>
+
